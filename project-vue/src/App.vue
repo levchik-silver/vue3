@@ -801,7 +801,7 @@ const city=ref('')
 
 </style> -->
 
-<script setup>
+<!--  <script setup>
 import { ref, computed } from 'vue'
 const cities=[
   "Krasnodar",
@@ -829,5 +829,188 @@ const city=ref('')
  
 <style scoped>
 
-</style>
+</style>-->
+
+<script setup>
+import { ref, computed } from 'vue'
+import GameCard from './GameCard.vue'
+import GameForm from './GameForm.vue'
+const games = ref([
+  {
+    id: 1,
+    title: 'Minecraft',
+    genre: 'Sandbox',
+    platform: 'PC',
+    year: 2011,
+    rating: 9,
+    completed: true,
+    favorite: true,
+  },
+  {
+    id: 2,
+    title: 'The Witcher 3: Wild Hunt',
+    genre: 'RPG',
+    platform: 'PC',
+    year: 2015,
+    rating: 10,
+    completed: false,
+    favorite: true,
+  },
+  {
+    id: 3,
+    title: 'God of War',
+    genre: 'Action-Adventure',
+    platform: 'PlayStation',
+    year: 2018,
+    rating: 9,
+    completed: false,
+    favorite: false,
+  },
+  {
+    id: 4,
+    title: 'Hades',
+    genre: 'Roguelike',
+    platform: 'PC',
+    year: 2020,
+    rating: 8,
+    completed: true,
+    favorite: false,
+  },
+  {
+    id: 5,
+    title: 'Zelda: Breath of the Wild',
+    genre: 'Adventure',
+    platform: 'Nintendo Switch',
+    year: 2017,
+    rating: 10,
+    completed: false,
+    favorite: true,
+  },
+])
+
+const searchQuery = ref('')
+const filterMode = ref('all')
+const showForm = ref(false)
+const editingGame = ref(null)
+
+function nextId() {
+  if (games.value.length === 0) return 1
+  return Math.max(...games.value.map((g) => g.id)) + 1
+}
+
+function openAddForm() {
+  editingGame.value = null
+  showForm.value = true
+}
+
+function openEditForm(game) {
+  editingGame.value = { ...game }
+  showForm.value = true
+}
+
+function saveGame(data) {
+  if (data.id) {
+    const index = games.value.findIndex((g) => g.id === data.id)
+    if (index !== -1) {
+      games.value[index] = { ...data }
+    }
+  } else {
+    games.value.push({ ...data, id: nextId() })
+  }
+  showForm.value = false
+  editingGame.value = null
+}
+
+function removeGame(id) {
+  if (confirm('Удалить игру из библиотеки?')) {
+    games.value = games.value.filter((g) => g.id !== id)
+  }
+}
+
+function toggleCompleted(id) {
+  const game = games.value.find((g) => g.id === id)
+  if (game) game.completed = !game.completed
+}
+
+function toggleFavorite(id) {
+  const game = games.value.find((g) => g.id === id)
+  if (game) game.favorite = !game.favorite
+}
+
+const filteredGames = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase()
+
+  return games.value.filter((g) => {
+    const matchSearch =
+      query === '' ||
+      g.title.toLowerCase().includes(query) ||
+      g.genre.toLowerCase().includes(query) ||
+      g.platform.toLowerCase().includes(query)
+
+    const matchFilter =
+      filterMode.value === 'all' ||
+      (filterMode.value === 'completed' && g.completed) ||
+      (filterMode.value === 'uncompleted' && !g.completed) ||
+      (filterMode.value === 'favorite' && g.favorite)
+
+    return matchSearch && matchFilter
+  })
+})
+
+const stats = computed(() => {
+  return {
+    total: games.value.length,
+    completed: games.value.filter((g) => g.completed).length,
+    favorite: games.value.filter((g) => g.favorite).length,
+  }
+})
+</script>
+
+<template>
+  <div>
+    <h1>GameHub — Моя библиотека игр</h1>
+
+    <div>
+      <p>Всего игр: {{ stats.total }}</p>
+      <p>Пройдено: {{ stats.completed }}</p>
+      <p>В избранном: {{ stats.favorite }}</p>
+    </div>
+
+    <div>
+      <input v-model="searchQuery" type="text" placeholder="Поиск по названию, жанру, платформе" />
+
+      <select v-model="filterMode">
+        <option value="all">Все игры</option>
+        <option value="completed">Пройденные</option>
+        <option value="uncompleted">Непройденные</option>
+        <option value="favorite">Избранные</option>
+      </select>
+
+      <button @click="openAddForm">+ Добавить игру</button>
+    </div>
+
+    <div v-if="filteredGames.length === 0">
+      <p>Игр не найдено</p>
+    </div>
+
+    <div v-else>
+      <GameCard
+        v-for="game in filteredGames"
+        :key="game.id"
+        :game="game"
+        @edit="openEditForm"
+        @remove="removeGame"
+        @toggle-completed="toggleCompleted"
+        @toggle-favorite="toggleFavorite"
+      />
+    </div>
+
+    <GameForm
+      v-if="showForm"
+      :game="editingGame"
+      @save="saveGame"
+      @cancel="showForm = false"
+    />
+  </div>
+</template>
 
