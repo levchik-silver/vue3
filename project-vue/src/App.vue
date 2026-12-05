@@ -960,11 +960,6 @@ function addUser(name,age){
 <style scoped>
 
 </style> -->
-<!-- -->
-<script lang="js">
-import { ref } from 'vue';
-</script>
-
 <template>
   <div class="app-wrapper">
 
@@ -1224,4 +1219,4 @@ font-size: 28px;
   font-size: 14px;
 }
 
-</style>
+</style> 
