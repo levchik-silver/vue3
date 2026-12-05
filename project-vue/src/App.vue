@@ -550,7 +550,7 @@ h1{
 }
 </style> -->
 
-
+<!-- 
 <script setup>
 import { ref, computed } from 'vue'
 
@@ -638,4 +638,590 @@ const removeUser = (id) => {
   th {
     background-color: #f5f5f5;
   }
+</style> -->
+
+<!-- <script setup>
+import{ref,computed} from 'vue'
+const active = ref(true)
+</script>
+<template>
+  <div :class="{active}">
+     user
+  </div>
+  <button @click="active=!active">
+    change style
+  </button>
+</template>
+<style scoped>
+div{
+  width:200px;
+  padding: 20px;
+  background: gray;
+}
+.active{
+  background: greenyellow;
+  color: aliceblue;
+  font-weight: bold;
+}
+</style> -->
+
+<!-- <script setup>
+import{ref,computed} from 'vue'
+const isActive = ref(true)
+const hasError = ref(false)
+</script>
+<template>
+  <p :class="isActive?'success':'error'">
+  gg
+  </p>
+
+
+</template>
+<style scoped>
+.success{
+  background: rgb(174, 255, 0);
+}
+.error{
+  color: brown;
+}
+</style> -->
+
+<!-- <script setup>
+import{ref,computed} from 'vue';
+const wokup = ref(true)
+const disable = ref(false)
+const employees=ref([
+  {
+    id:1,
+    name:"aboba",
+    active:true
+  },
+  {
+    id:2,
+    name:"aboba2",
+    active:false
+  }
+])
+</script>
+<template>
+  <div v-for="employye in employees":key="employye.id" class="employee" :class="{working:employye.active,nerab:!employye.active}">
+    {{ employye.name }}
+    <span v-if="employye.active">workig</span>
+    <span v-else>leave</span>
+     <button @click="employye.active=!employye.active">удалить:работать</button>
+  </div>
+
+  
+
+</template>
+<style scoped>
+.employee{
+  width: 200px;
+  padding: 15px;
+  margin: 10px;
+  border: 1px border black;
+  
+}
+.working{
+  background-color: brown;
+  color: black;
+}
+.nerab{
+  background-color: aqua;
+  color:aliceblue
+}
+</style> -->
+<!-- <script setup>
+import {ref,computed} from 'vue'
+const name=ref('')
+const age= ref (0)
+function Send (){
+  console.log(name.value)
+  console.log(age.value)
+}
+</script>
+<template>
+  <form @submit.prevent="Send">
+   <input
+   v-model="name"
+   type="text"
+   placeholder="Enter name"
+   >
+    <input
+   v-model="age"
+   type="number"
+   placeholder="Enter age"
+   >
+   <input type="checkbox" v-model="agree">
+   <button type="submit">Press</button>
+  </form>
+</template> -->
+
+
+<!-- <script setup>
+import { ref, computed } from 'vue'
+const num=ref('')
+const result=ref(0)
+function calc(){
+  result.value=num.value*num.value
+}
+</script>
+<template>
+  <input type="number"
+  v-model.number="num"
+  placeholder="введите число">
+      <button @click="calc">
+        Вычислить квадрат
+      </button>
+      <p>
+         результат: {{ result }}
+      </p>
+  </template>
+<style scoped>
+
+</style> -->
+
+
+<!-- <script setup>
+import { ref, computed } from 'vue'
+const city=ref('')
+</script>
+<template>
+ <select v-model="city">
+  <option value="">choose your city</option>
+  <option value="Krasnodar">Krasnodar</option>
+  <option value="Moscow">Moscow</option>
+  <option value="Sochy">Sochy</option>
+ </select>
+ <p>
+  you're choose:{{ city }}
+ </p>
+  </template>
+<style scoped>
+
+</style> -->
+
+<!-- <script setup>
+import { ref, computed } from 'vue'
+const cities=[
+  "Krasnodar",
+  "sochi",
+  "Moscow",
+  "peter"
+]
+const month=[
+  'Январь',
+  'Февраль',
+  'Март',
+  ''
+]
+const city=ref('')
+</script>
+<template>
+  <select v-model="city">
+    <option value="">choose your city</option>
+    <option v-for="item in cities":key='item':value="item">{{ item }}</option>
+  </select>
+   <p>
+    you're choose: {{city}} 
+  </p>
+  </template>
+ 
+<style scoped>
+
+</style>
+ -->
+<!-- <script setup>
+import{ref} from 'vue'
+
+import UserCard from './components/UserCard.vue';
+import AddUser from './components/AddUser.vue';
+const users=ref([
+    {
+        id:1,
+        name:"Aboba",
+        age:20,
+        
+    },
+    {
+        id:2,
+        name:"Aboba2",
+        age:22,
+        
+    },
+    {
+        id:3,
+        name:"Aboba3",
+        age:23,
+        
+    }
+])
+function removeUser(id){
+    users.value=users.value.filter(user=>user.id!==id)
+}
+function editUser(id, newName, newAge){
+  const user = users.value.find(user=>user.id===id)
+  if (user){
+    user.name=newName
+    user.age=newAge
+  }
+}
+function addUser(name,age){
+  const newUser={
+    id:users.value.length+1,
+    name:name,
+    age:age
+  }
+  users.value.push(newUser)
+}
+</script>
+<template>
+<h1>
+    Пользователи
+</h1>
+<AddUser @add-user="addUser">
+
+</AddUser>
+<UserCard
+      v-for="user in users"
+      :key="user.id"
+      :id="user.id"
+      :name="user.name"
+      :age="user.age"
+      @delete-user="removeUser"
+      @edit-user="editUser"
+      />
+</template>
+<style scoped>
+
+</style> -->
+<!-- <script setup>
+import{ref} from 'vue'
+
+import UserCard from './components/UserCard.vue';
+import AddUser from './components/AddUser.vue';
+const users=ref([
+    {
+        id:1,
+        name:"Aboba",
+        age:20,
+        
+    },
+    {
+        id:2,
+        name:"Aboba2",
+        age:22,
+        
+    },
+    {
+        id:3,
+        name:"Aboba3",
+        age:23,
+        
+    }
+])
+function removeUser(id){
+    users.value=users.value.filter(user=>user.id!==id)
+}
+function editUser(id,newName,newAge){
+    const user=users.value.find(user=>user.id===id)
+    if(user){
+        user.name=newName
+        user.age=newAge
+    }
+    
+}
+function addUser(name,age){
+    const newUser={
+        id:users.value.length+1,
+        name:name,
+        age:age
+    }
+    users.value.push(newUser)
+}
+</script>
+<template>
+    <h1>
+        Пользователи
+    </h1>
+    <AddUser
+        @add-user="addUser"
+    />
+    <UserCard
+        v-for="user in users"
+        :key="user.id"
+        :id="user.id"
+        :name="user.name"
+        :age="user.age"
+        @delete-user="removeUser"
+        @edit-user="editUser"
+      />
+</template>
+<style scoped>
+
+</style> -->
+<!-- -->
+<script lang="js">
+import { ref } from 'vue';
+</script>
+
+<template>
+  <div class="app-wrapper">
+
+    <header class="header container">
+      <div class="logo">
+        <span class="heart-icon">♡</span> МАМА
+      </div>
+      <nav class="nav">
+        <a href="#" class="active">Главная</a>
+        <a href="#">Воспоминания</a>
+        <a href="#">Письмо</a>
+      </nav>
+    </header>
+
+
+    <section class="hero container">
+      <div class="hero-content">
+        <p class="subtitle">С ДНЁМ МАТЕРИ ♡</p>
+        <h1>Мама —
+мой целый мир</h1>
+        <p class="description">
+          Спасибо за твою любовь, заботу и тепло.
+
+          Сегодня всё только для тебя!
+        </p>
+        <button class="btn">Открыть поздравление ♡</button>
+      </div>
+      <div class="hero-image">
+
+        <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=800&auto=format&fit=crop" alt="Букет тюльпанов">
+      </div>
+    </section>
+
+
+    <section class="love-block container">
+      <h2 class="section-title">За что я люблю тебя</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-icon">♡</span>
+          <p>За любовь</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">☼</span>
+          <p>За тепло</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">✿</span>
+          <p>За заботу</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="gallery-block container">
+      <h2 class="section-title">Наши счастливые моменты</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1490750967868-88cb4ecb0781?q=80&w=600&auto=format&fit=crop" alt="Ромашки">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop" alt="Пляж">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?q=80&w=600&auto=format&fit=crop" alt="Закат">
+      </div>
+    </section>
+
+    <section class="letter-block container">
+      <div class="envelope-icon">✉</div>
+      <h2>Письмо для мамы</h2>
+      <p>Внутри самые важные слова...</p>
+      <button class="btn">Открыть письмо</button>
+    </section>
+
+
+    <footer class="footer container">
+      <p>Сделано с любовью ♡</p>
+    </footer>
+  </div>
+</template>
+
+<script setup>
+
+</script>
+
+<style scoped>
+
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 20px;
+  background: #fff;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.logo {
+  font-family: 'Merriweather', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #6b2c3d;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.heart-icon {
+  color: #d18b99;
+  font-size: 28px;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #4a2c2c;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.nav a.active {
+  background-color: #fce8ec;
+}
+
+
+.hero {
+  display: flex;
+  background: #fdf5f5;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-bottom: 30px;
+  min-height: 400px;
+}
+
+.hero-content {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.subtitle {
+  color: #9c4a5a;
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: #6b5555;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.love-block {
+  background: #fce8ec;
+  border-radius: 30px;
+  padding: 40px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.section-title {
+
+font-size: 28px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  flex: 1;
+  max-width: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 5px 15px rgba(107, 44, 61, 0.05);
+}
+
+.card-icon {
+  font-size: 40px;
+  color: #d18b99;
+}
+
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+
+.letter-block {
+  background: #fdf5f5;
+  border-radius: 30px;
+  padding: 50px;
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.envelope-icon {
+  font-size: 40px;
+  color: #9c4a5a;
+  margin-bottom: 15px;
+}
+
+.letter-block p {
+  margin-bottom: 20px;
+  color: #6b5555;
+}
+
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #a08080;
+  font-size: 14px;
+}
+
 </style>
