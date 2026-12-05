@@ -831,7 +831,7 @@ const city=ref('')
 
 </style>-->
 
-<script setup>
+<!-- <script setup>
 import { ref, computed } from 'vue'
 import GameCard from './GameCard.vue'
 import GameForm from './GameForm.vue'
@@ -1014,3 +1014,70 @@ const stats = computed(() => {
   </div>
 </template>
 
+-->
+<script setup>
+import { ref, computed } from 'vue'
+
+const notes = ref([])
+const currentId = ref(null)
+const currentText = ref('')
+const search = ref('')
+
+const filteredNotes = computed(() => {
+  return notes.value.filter(n => 
+    n.text.toLowerCase().includes(search.value.toLowerCase())
+  )
+})
+
+function addNote() {
+  const id = Date.now()
+  notes.value.push({ id, text: '' })
+  currentId.value = id
+  currentText.value = ''
+}
+
+function openNote(note) {
+  currentId.value = note.id
+  currentText.value = note.text
+}
+
+function updateNote() {
+  const note = notes.value.find(n => n.id === currentId.value)
+  if (note) note.text = currentText.value
+}
+
+function deleteNote() {
+  notes.value = notes.value.filter(n => n.id !== currentId.value)
+  currentId.value = null
+  currentText.value = ''
+}
+</script>
+
+<template>
+  <div>
+    <h2>Блокнот</h2>
+
+    <div>
+      <input v-model="search" placeholder="Поиск...">
+      <button @click="addNote">+ Новая запись</button>
+    </div>
+
+    <ul>
+      <li 
+        v-for="note in filteredNotes" 
+        :key="note.id" 
+        @click="openNote(note)"
+      >
+        {{ note.text || "Без названия" }}
+      </li>
+    </ul>
+
+    <textarea 
+      v-model="currentText" 
+      @input="updateNote"
+      placeholder="Текст записи..."
+    ></textarea>
+    <br>
+    <button v-if="currentId" @click="deleteNote">Удалить</button>
+  </div>
+</template> бллокнот дх
